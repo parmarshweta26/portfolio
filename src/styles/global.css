@@ -1,0 +1,181 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html:has(.navbar--hidden) {
+  scrollbar-gutter: auto;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+.page-main {
+  flex: 1 0 auto;
+  padding-top: var(--nav-height);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-width) + (var(--content-gutter) * 2));
+  margin: 0 auto;
+  padding-left: var(--content-gutter);
+  padding-right: var(--content-gutter);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 59px;
+}
+
+.eyebrow--compact {
+  min-height: 40px;
+  justify-content: center;
+}
+
+.eyebrow__line {
+  position: relative;
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.eyebrow__line::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50% 0 50% 50%;
+  background-color: var(--color-botanical-pink);
+  transform: rotate(-18deg);
+  opacity: 0.78;
+}
+
+.eyebrow__text {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: normal;
+  letter-spacing: 2.534px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.eyebrow--compact .eyebrow__text {
+  font-size: 16px;
+}
+
+.section-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.1538;
+  color: var(--color-ink);
+}
+
+.section-heading__accent {
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .eyebrow {
+    min-height: 40px;
+  }
+
+  .eyebrow__text {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .eyebrow--compact .eyebrow__text {
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   Shared Botanical Editorial Reveal Stagger Helpers
+   ========================================================= */
+
+[data-editorial-reveal] .about-anim {
+  opacity: 0;
+  transform: translateY(13px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-editorial-reveal].is-in-view .about-anim {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-editorial-reveal].is-in-view .about-anim--eyebrow {
+  transition-delay: 0ms;
+}
+
+[data-editorial-reveal].is-in-view .about-anim--heading {
+  transition-delay: 110ms;
+}
+
+[data-editorial-reveal].is-in-view .about-anim--subtitle,
+[data-editorial-reveal].is-in-view .about-anim--tabs,
+[data-editorial-reveal].is-in-view .about-anim--action {
+  transition-delay: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-editorial-reveal] .about-anim {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

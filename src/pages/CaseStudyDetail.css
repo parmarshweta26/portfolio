@@ -1,0 +1,203 @@
+.case-detail {
+  padding: 40px 0 100px;
+}
+
+.case-detail--empty {
+  min-height: calc(100vh - var(--nav-height) - 511px);
+}
+
+.case-detail__container {
+  max-width: calc(1160px + (var(--content-gutter) * 2));
+}
+
+.case-detail__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.case-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pink-tint);
+  color: var(--color-accent);
+  font-family: var(--font-nav);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.case-detail__back:hover,
+.case-detail__back:focus-visible {
+  background-color: var(--color-botanical-blush);
+  color: var(--color-botanical-pink);
+  box-shadow: 0 6px 16px rgba(217, 47, 117, 0.16);
+  transform: translateX(-2px);
+  outline: none;
+}
+
+.case-detail__pdf-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.case-detail__pdf-slice {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.case-detail__header {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-detail__lead {
+  margin: 8px 0 0;
+  max-width: 780px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0.45px;
+  color: var(--color-body);
+}
+
+.case-detail__section {
+  margin-top: 48px;
+  max-width: 780px;
+}
+
+.case-detail__section-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.case-detail__paragraph {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--color-body);
+}
+
+.case-detail__pager {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.case-detail__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.case-detail__pager-next {
+  text-align: right;
+}
+
+.case-detail__pager-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.case-detail__pager-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--color-ink);
+}
+
+.case-detail__pager-link:hover .case-detail__pager-title {
+  color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .case-detail {
+    padding: 24px 0 64px;
+  }
+
+  .case-detail__topbar {
+    margin-bottom: 20px;
+  }
+
+  .case-detail__pager {
+    margin-top: 44px;
+    flex-direction: column;
+  }
+
+  .case-detail__pager-next {
+    text-align: left;
+  }
+}
+
+.case-detail__topbar[data-editorial-reveal='topbar'] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-detail__pdf-board[data-editorial-reveal='board'],
+.case-detail__section[data-editorial-reveal='detail-section'],
+.case-detail__pager[data-editorial-reveal='pager'] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+.case-detail__topbar.is-in-view,
+.case-detail__pdf-board.is-in-view,
+.case-detail__section.is-in-view,
+.case-detail__pager.is-in-view {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-detail__topbar[data-editorial-reveal='topbar'],
+  .case-detail__pdf-board[data-editorial-reveal='board'],
+  .case-detail__section[data-editorial-reveal='detail-section'],
+  .case-detail__pager[data-editorial-reveal='pager'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
