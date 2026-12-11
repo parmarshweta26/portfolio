@@ -1,0 +1,57 @@
+:root {
+  --color-bg: #ffffff;
+  --color-ink: #2c2c2a;
+  --color-body: #5c5c58;
+  --color-muted: #9c9c96;
+  --color-tab-inactive: #263238;
+  --color-accent: #e8567a;
+  --color-accent-hover: #d84369;
+  --color-pink-tint: #fdf0f3;
+  --color-about-banner: rgba(232, 86, 122, 0.1);
+  --color-page-header-bg: rgba(249, 229, 235, 0.48);
+  --color-border-pink: rgba(232, 86, 122, 0.2);
+  --color-border-subtle: rgba(0, 0, 0, 0.1);
+
+  /* Signature Bougainvillea botanical accent palette */
+  --color-botanical-pink: #d92f75;
+  --color-botanical-floral: #ec6a9b;
+  --color-botanical-blush: #f9e5eb;
+  --color-botanical-dusty: #dca0b1;
+  --color-botanical-leaf: #657c50;
+  --color-botanical-deep-green: #344d3a;
+
+  --color-footer-text-muted: rgba(255, 255, 255, 0.5);
+  --color-footer-circle-bg: rgba(255, 255, 255, 0.06);
+  --color-footer-circle-border: rgba(255, 255, 255, 0.4);
+
+  --font-display: 'Runiga', 'DM Serif Display', Georgia, serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-nav: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  --font-brand: 'Inter', system-ui, sans-serif;
+  --font-script: 'Caveat', cursive;
+  --font-heading-alt: 'ABeeZee', 'DM Sans', sans-serif;
+
+  --container-max: 1440px;
+  --content-gutter: 100px;
+  --content-width: 1240px;
+  --nav-height: 62px;
+
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-pill: 30px;
+  --radius-tag: 22px;
+  --radius-full: 9999px;
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --content-gutter: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --content-gutter: 24px;
+  }
+}

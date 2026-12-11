@@ -1,0 +1,66 @@
+.case-studies-page {
+  padding-bottom: 110px;
+}
+
+.case-studies-page__content {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+}
+
+.case-studies-page__intro {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: 0.64px;
+  color: var(--color-body);
+}
+
+.case-studies-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 65px;
+}
+
+@media (max-width: 768px) {
+  .case-studies-page {
+    padding-bottom: 72px;
+  }
+
+  .case-studies-page__content {
+    margin-top: 28px;
+    gap: 44px;
+  }
+
+  .case-studies-page__intro {
+    font-size: 16px;
+  }
+
+  .case-studies-page__list {
+    gap: 48px;
+  }
+}
+
+.case-studies-page__intro[data-editorial-reveal='intro'] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+
+.case-studies-page__intro.is-in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-studies-page__intro[data-editorial-reveal='intro'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

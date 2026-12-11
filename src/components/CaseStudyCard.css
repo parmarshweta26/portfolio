@@ -1,0 +1,230 @@
+.case-study-card {
+  display: flex;
+  align-items: center;
+  gap: 62px;
+  max-width: 919px;
+  width: 100%;
+}
+
+.case-study-card__media {
+  width: 369px;
+  height: 477px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-pink-tint);
+  overflow: hidden;
+  display: block;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-study-card__media:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(217, 47, 117, 0.14);
+}
+
+.case-study-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-study-card__media:hover .case-study-card__image {
+  transform: scale(1.025);
+}
+
+.case-study-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-pink-tint);
+}
+
+.case-study-card__body {
+  flex: 1;
+  min-width: 0;
+  max-width: 488px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 41px;
+}
+
+.case-study-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+}
+
+.case-study-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: normal;
+  letter-spacing: 2.534px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.case-study-card__title a:hover,
+.case-study-card__title a:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.case-study-card__category {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: normal;
+  letter-spacing: 0.64px;
+  color: var(--color-body);
+}
+
+.case-study-card__description {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: 0.64px;
+  color: var(--color-body);
+}
+
+.case-study-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: normal;
+  letter-spacing: 0.64px;
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.case-study-card__cta:hover,
+.case-study-card__cta:focus-visible {
+  background-color: var(--color-botanical-pink);
+  box-shadow: 0 8px 22px rgba(217, 47, 117, 0.26);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+@media (max-width: 960px) {
+  .case-study-card {
+    gap: 36px;
+  }
+
+  .case-study-card__media {
+    width: 300px;
+    height: 390px;
+  }
+}
+
+@media (max-width: 768px) {
+  .case-study-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .case-study-card__media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 369 / 477;
+    max-width: 420px;
+  }
+
+  .case-study-card__body {
+    max-width: 100%;
+    gap: 24px;
+  }
+}
+
+/* Staggered Botanical Card Unfold */
+.case-study-card[data-editorial-reveal='card'] .case-study-card__media {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+    transform 0.76s cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+    box-shadow 0.35s ease;
+}
+
+.case-study-card[data-editorial-reveal='card'] .case-study-card__title {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) 100ms,
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 100ms;
+}
+
+.case-study-card[data-editorial-reveal='card'] .case-study-card__category {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) 160ms,
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 160ms;
+}
+
+.case-study-card[data-editorial-reveal='card'] .case-study-card__description {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 220ms,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+}
+
+.case-study-card[data-editorial-reveal='card'] .case-study-card__cta {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) 280ms,
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 280ms,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.case-study-card.is-in-view .case-study-card__media,
+.case-study-card.is-in-view .case-study-card__title,
+.case-study-card.is-in-view .case-study-card__category,
+.case-study-card.is-in-view .case-study-card__description,
+.case-study-card.is-in-view .case-study-card__cta {
+  opacity: 1;
+  transform: none;
+}
+
+.case-study-card.is-in-view .case-study-card__media:hover {
+  transform: translateY(-3px);
+  transition-delay: 0ms;
+}
+
+.case-study-card.is-in-view .case-study-card__cta:hover,
+.case-study-card.is-in-view .case-study-card__cta:focus-visible {
+  transform: translateY(-1px);
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-card[data-editorial-reveal='card'] .case-study-card__media,
+  .case-study-card[data-editorial-reveal='card'] .case-study-card__title,
+  .case-study-card[data-editorial-reveal='card'] .case-study-card__category,
+  .case-study-card[data-editorial-reveal='card'] .case-study-card__description,
+  .case-study-card[data-editorial-reveal='card'] .case-study-card__cta {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

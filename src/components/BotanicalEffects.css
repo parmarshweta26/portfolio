@@ -1,0 +1,78 @@
+.botanical-effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+
+.botanical-effects--suppressed {
+  opacity: 0;
+  transition: none;
+}
+
+.botanical-effects__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.botanical-sprig {
+  position: absolute;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  opacity: 0.85;
+}
+
+.botanical-sprig--top-left {
+  top: 78px;
+  left: 14px;
+  animation: botanicalSwaySlow 9s ease-in-out infinite;
+}
+
+.botanical-sprig--bottom-right {
+  bottom: 84px;
+  right: 24px;
+  animation: botanicalSwaySlow 11s ease-in-out infinite reverse;
+}
+
+@keyframes botanicalSwaySlow {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@media (max-width: 900px) {
+  .botanical-sprig--top-left {
+    top: 70px;
+    left: 6px;
+    opacity: 0.62;
+  }
+
+  .botanical-sprig--bottom-right {
+    bottom: 74px;
+    right: 10px;
+    opacity: 0.62;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botanical-effects__canvas {
+    display: none;
+  }
+
+  .botanical-sprig {
+    animation: none;
+    transition: none;
+  }
+}

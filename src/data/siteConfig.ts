@@ -1,0 +1,16 @@
+export const siteConfig = {
+  brandName: 'Sweta Kumari',
+  heroEyebrow: 'Senior UI/UX & Product Designer',
+  heroNameFirst: 'Sweta',
+  heroNameLast: 'Kumari',
+  heroSubtitle: '6+ years creating digital experiences',
+  heroLocation: 'Vadodara, India ✦',
+  heroCtaText: 'Explore My Work →',
+  footerYearText: 'Sweta Kumari | Portfolio 2026 | Vadodara, Gujarat, India',
+  email: 'swetakumarip07@gmail.com',
+  phone: '+91 932 769 3864',
+  phoneHref: 'tel:+919327693864',
+  linkedinUrl: 'https://www.linkedin.com/in/swetakumari7',
+  behanceUrl: 'https://www.behance.net/swetakumari07',
+  resumeUrl: '/Sweta-Parmar-Resume.pdf',
+};
