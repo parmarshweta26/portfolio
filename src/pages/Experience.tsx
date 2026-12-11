@@ -80,6 +80,7 @@ export function Experience() {
               <h2 className="tools-card__title">Tools &amp; Craft</h2>
               <div className="tools-card__groups">
                 {toolGroups.map((group, groupIdx) => (
+<<<<<<< HEAD
                   <div key={group.title} className="tools-card__section">
                     <h3 className="tools-card__group-title">{group.title}</h3>
                     <div className="tools-card__group">
@@ -97,6 +98,22 @@ export function Experience() {
                         </span>
                       ))}
                     </div>
+=======
+                  <div key={groupIdx} className="tools-card__group">
+                    {group.map((item, itemIdx) => (
+                      <span
+                        key={item}
+                        className="tools-card__pill"
+                        style={
+                          {
+                            '--pill-stagger': `${Math.min(480, (groupIdx * 4 + itemIdx) * 32)}ms`,
+                          } as CSSProperties
+                        }
+                      >
+                        {item}
+                      </span>
+                    ))}
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
                   </div>
                 ))}
               </div>

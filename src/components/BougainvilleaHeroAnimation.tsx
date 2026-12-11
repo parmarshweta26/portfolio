@@ -109,6 +109,7 @@ function createRng(seed: number): () => number {
   };
 }
 
+<<<<<<< HEAD
 /** Pre-bake real photographed petal stamps once per session with tonal palette, soft cast shadow & DOF blur */
 let cachedAtlasData: {
   atlas: HTMLCanvasElement[][];
@@ -137,17 +138,39 @@ function getOrBuildPetalAtlas(img: HTMLImageElement): {
       const tinted = document.createElement('canvas');
       tinted.width = baseW;
       tinted.height = baseH;
+=======
+/** Pre-bake real photographed petal stamps with tonal palette, soft cast shadow & DOF blur */
+function buildPetalAtlas(img: HTMLImageElement): HTMLCanvasElement[][] {
+  const blurs: Record<DepthTier, number> = { 0: 1.6, 1: 0, 2: 4.5 };
+  const stampW = Math.round(img.width * 1.35);
+  const stampH = Math.round(img.height * 1.35);
+
+  return ([0, 1, 2] as DepthTier[]).map((tier) =>
+    TONE_VARIANTS.map((tone) => {
+      // 1. Tinted intermediate canvas so glaze clips cleanly to exact petal alpha
+      const tinted = document.createElement('canvas');
+      tinted.width = img.width;
+      tinted.height = img.height;
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
       const tCtx = tinted.getContext('2d');
       if (tCtx) {
         if (tone.filterCss !== 'none' && 'filter' in tCtx) {
           tCtx.filter = tone.filterCss;
         }
+<<<<<<< HEAD
         tCtx.drawImage(img, 0, 0, baseW, baseH);
+=======
+        tCtx.drawImage(img, 0, 0);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
         if ('filter' in tCtx) tCtx.filter = 'none';
         if (tone.glaze) {
           tCtx.globalCompositeOperation = 'source-atop';
           tCtx.fillStyle = tone.glaze;
+<<<<<<< HEAD
           tCtx.fillRect(0, 0, baseW, baseH);
+=======
+          tCtx.fillRect(0, 0, img.width, img.height);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
           tCtx.globalCompositeOperation = 'source-over';
         }
       }
@@ -159,15 +182,26 @@ function getOrBuildPetalAtlas(img: HTMLImageElement): {
       const sCtx = stamp.getContext('2d');
       if (!sCtx) return stamp;
 
+<<<<<<< HEAD
       const ox = (stampW - baseW) / 2;
       const oy = (stampH - baseH) / 2;
+=======
+      const ox = (stampW - img.width) / 2;
+      const oy = (stampH - img.height) / 2;
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 
       sCtx.save();
       if (tier === 1) {
         sCtx.shadowColor = 'rgba(92, 22, 48, 0.16)';
+<<<<<<< HEAD
         sCtx.shadowBlur = 14;
         sCtx.shadowOffsetX = 4;
         sCtx.shadowOffsetY = 8;
+=======
+        sCtx.shadowBlur = 18;
+        sCtx.shadowOffsetX = 6;
+        sCtx.shadowOffsetY = 10;
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
       } else if (blurs[tier] > 0 && 'filter' in sCtx) {
         sCtx.filter = `blur(${blurs[tier]}px)`;
       }
@@ -177,9 +211,12 @@ function getOrBuildPetalAtlas(img: HTMLImageElement): {
       return stamp;
     })
   );
+<<<<<<< HEAD
 
   cachedAtlasData = { atlas, baseW, baseH };
   return cachedAtlasData;
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 }
 
 function buildPetalUniverse(
@@ -343,7 +380,10 @@ function buildPetalUniverse(
 
   scatterLayer(isCompact ? 8 : 12, 2, 1.06, 1.4, 1.25, 1.55, 0.88, 0.96);
 
+<<<<<<< HEAD
   items.sort((a, b) => a.tier - b.tier);
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   return items;
 }
 
@@ -352,7 +392,10 @@ export function BougainvilleaHeroAnimation({
   skipRequested,
   onPhaseChange,
 }: BougainvilleaHeroAnimationProps) {
+<<<<<<< HEAD
   const veilRef = useRef<HTMLDivElement | null>(null);
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const phaseRef = useRef<BloomPhase>('opening');
   const onPhaseRef = useRef(onPhaseChange);
@@ -363,7 +406,10 @@ export function BougainvilleaHeroAnimation({
 
   useEffect(() => {
     const canvas = canvasRef.current;
+<<<<<<< HEAD
     const veil = veilRef.current;
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -373,22 +419,29 @@ export function BougainvilleaHeroAnimation({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion || skipRequested) {
+<<<<<<< HEAD
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (veil) {
         veil.style.opacity = '0';
         veil.style.display = 'none';
       }
+=======
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
       phaseRef.current = 'settled';
       onPhaseRef.current?.('settled');
       return;
     }
 
+<<<<<<< HEAD
     if (veil) {
       veil.style.display = '';
       veil.style.opacity = '1';
     }
 
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     let cancelled = false;
     let rafId = 0;
     let ro: ResizeObserver | null = null;
@@ -409,7 +462,11 @@ export function BougainvilleaHeroAnimation({
 
     const startSequence = () => {
       if (cancelled) return;
+<<<<<<< HEAD
       const { atlas, baseW, baseH } = getOrBuildPetalAtlas(img);
+=======
+      const atlas = buildPetalAtlas(img);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
       const stampW = atlas[0][0].width;
       const stampH = atlas[0][0].height;
 
@@ -419,6 +476,7 @@ export function BougainvilleaHeroAnimation({
 
       const resize = () => {
         const rect = canvas.getBoundingClientRect();
+<<<<<<< HEAD
         const nextW = Math.max(1, rect.width || window.innerWidth);
         const nextH = Math.max(1, rect.height || window.innerHeight);
         const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -440,6 +498,18 @@ export function BougainvilleaHeroAnimation({
 
       resize();
       const petals = buildPetalUniverse(width, height, baseW, baseH, runId);
+=======
+        width = Math.max(1, rect.width || window.innerWidth);
+        height = Math.max(1, rect.height || window.innerHeight);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      resize();
+      const petals = buildPetalUniverse(width, height, img.width, img.height, runId);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
       const dustMotes: DustMote[] = [];
 
       const pointer = { targetX: 0, targetY: 0, x: 0, y: 0 };
@@ -486,7 +556,11 @@ export function BougainvilleaHeroAnimation({
         if (cancelled) return;
         if (startTs === null) startTs = ts;
         if (prevTs === null) prevTs = ts;
+<<<<<<< HEAD
         const dt = Math.min(0.033, Math.max(0.001, (ts - prevTs) / 1000));
+=======
+        const dt = Math.min(0.05, (ts - prevTs) / 1000);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
         prevTs = ts;
         const t = (ts - startTs) / 1000;
 
@@ -498,6 +572,7 @@ export function BougainvilleaHeroAnimation({
         pointer.x = lerp(pointer.x, pointer.targetX, Math.min(1, dt * 4));
         pointer.y = lerp(pointer.y, pointer.targetY, Math.min(1, dt * 4));
 
+<<<<<<< HEAD
         // Drive the GPU-composited radial veil opacity cleanly without canvas gradient allocation
         const veilOpacity =
           t < 1.9 ? 1 : clamp(1 - easeInOutSine((t - 1.9) / 1.85), 0, 1);
@@ -514,6 +589,33 @@ export function BougainvilleaHeroAnimation({
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         const introFade = easeOutCubic(clamp(t / 0.28, 0, 1));
+=======
+        ctx.clearRect(0, 0, width, height);
+
+        // Deep dusty-magenta/rose backdrop veil under initial petal blanket so no white space peeks anywhere
+        const veilOpacity =
+          t < 1.9 ? 1 : clamp(1 - easeInOutSine((t - 1.9) / 1.85), 0, 1);
+
+        if (veilOpacity > 0.005) {
+          ctx.save();
+          ctx.globalAlpha = veilOpacity;
+          const bgGrad = ctx.createRadialGradient(
+            width * 0.52,
+            height * 0.48,
+            width * 0.06,
+            width * 0.5,
+            height * 0.5,
+            Math.max(width, height) * 0.85
+          );
+          bgGrad.addColorStop(0, '#d86d94');
+          bgGrad.addColorStop(0.55, '#c6507d');
+          bgGrad.addColorStop(1, '#ae3867');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, width, height);
+          ctx.restore();
+        }
+
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
         const camZoom =
           t < 1.9
             ? 0.98 + easeInOutSine(t / 1.9) * 0.05
@@ -525,6 +627,10 @@ export function BougainvilleaHeroAnimation({
           const exitLocal = clamp((t - exitStart) / 2.45, 0, 1);
           const exitEase = easeInCubic(exitLocal);
 
+<<<<<<< HEAD
+=======
+          // Subtle organic drift + outward parting lift
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
           const breezeX = t > exitStart ? 0.024 * p.z * dt : 0;
           const breezeY = t > exitStart ? -0.02 * p.z * dt : 0;
           p.nx +=
@@ -547,13 +653,20 @@ export function BougainvilleaHeroAnimation({
           if (exitLocal > 0.18 && !p.dissolved) {
             p.dissolved = true;
             if (x > -60 && x < width + 60 && y > -60 && y < height + 60) {
+<<<<<<< HEAD
               spawnBotanicalDust(x, y, p.tier === 1 ? 3 : 2, 48 * p.baseScale);
+=======
+              spawnBotanicalDust(x, y, p.tier === 1 ? 4 : 2, 48 * p.baseScale);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
             }
           }
 
           const alpha =
             p.opacityScale *
+<<<<<<< HEAD
             introFade *
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
             (1 - clamp(exitEase * 1.15, 0, 1));
           if (alpha <= 0.01) continue;
 
@@ -562,6 +675,7 @@ export function BougainvilleaHeroAnimation({
             Math.sin(t * p.swayFreq + p.swayPhase) * 0.075 +
             exitEase * p.rotSpeed * 1.4;
 
+<<<<<<< HEAD
           const perspectiveTilt =
             0.9 + 0.1 * Math.cos(t * p.tumbleFreq + p.tumblePhase);
           const drawScale =
@@ -613,12 +727,62 @@ export function BougainvilleaHeroAnimation({
         }
 
         ctx.globalAlpha = 1;
+=======
+          // Subtle gentle breathing tilt while staying upright (no 360-degree flip)
+          const perspectiveTilt =
+            0.9 + 0.1 * Math.cos(t * p.tumbleFreq + p.tumblePhase);
+          const drawScale = p.baseScale * (0.94 + 0.06 * easeOutCubic(t / 1.2)) * (1 + exitEase * (p.tier === 2 ? 0.28 : 0.1));
+          const dw = stampW * drawScale;
+          const dh = stampH * drawScale;
+
+          const sprite = atlas[p.tier][p.variantIdx];
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.scale(p.mirror, perspectiveTilt);
+          ctx.drawImage(sprite, -dw / 2, -dh / 2, dw, dh);
+          ctx.restore();
+        }
+
+        // Delicate botanical dust motes during Scene 3 dissolution
+        for (let i = dustMotes.length - 1; i >= 0; i--) {
+          const m = dustMotes[i];
+          m.life += dt;
+          if (m.life >= m.maxLife) {
+            dustMotes.splice(i, 1);
+            continue;
+          }
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          m.vx *= 0.985;
+          m.vy -= 7 * dt;
+
+          const lifeRatio = m.life / m.maxLife;
+          const opacity =
+            m.alpha *
+            Math.sin(lifeRatio * Math.PI) *
+            (0.75 + 0.25 * Math.sin(t * 6 + m.twinkle));
+
+          ctx.save();
+          ctx.globalAlpha = clamp(opacity, 0, 1);
+          ctx.fillStyle = m.color;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 
         if (t < TOTAL_DURATION || dustMotes.length > 0) {
           rafId = requestAnimationFrame(frame);
         } else {
+<<<<<<< HEAD
           ctx.setTransform(1, 0, 0, 1, 0, 0);
           ctx.clearRect(0, 0, canvas.width, canvas.height);
+=======
+          ctx.clearRect(0, 0, width, height);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
           updatePhase('settled');
         }
       };
@@ -630,6 +794,7 @@ export function BougainvilleaHeroAnimation({
       startSequence();
     } else {
       img.onload = startSequence;
+<<<<<<< HEAD
       img.onerror = () => {
         if (veil) {
           veil.style.opacity = '0';
@@ -637,6 +802,9 @@ export function BougainvilleaHeroAnimation({
         }
         updatePhase('settled');
       };
+=======
+      img.onerror = () => updatePhase('settled');
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     }
 
     return () => {
@@ -651,6 +819,7 @@ export function BougainvilleaHeroAnimation({
   }, [runId, skipRequested]);
 
   return (
+<<<<<<< HEAD
     <>
       <div
         ref={veilRef}
@@ -663,5 +832,12 @@ export function BougainvilleaHeroAnimation({
         aria-hidden="true"
       />
     </>
+=======
+    <canvas
+      ref={canvasRef}
+      className="bloom-canvas"
+      aria-hidden="true"
+    />
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   );
 }

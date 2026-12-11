@@ -2,6 +2,7 @@
   padding-bottom: 110px;
 }
 
+<<<<<<< HEAD
 .projects-page__content {
   margin-top: 40px;
   display: flex;
@@ -20,6 +21,10 @@
 }
 
 .projects-grid {
+=======
+.projects-grid {
+  margin-top: 64px;
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
@@ -312,12 +317,18 @@
 }
 
 @media (max-width: 1024px) {
+<<<<<<< HEAD
   .projects-page__content {
     gap: 44px;
   }
 
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+=======
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 48px;
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     gap: 20px;
   }
 }
@@ -327,6 +338,7 @@
     padding-bottom: 72px;
   }
 
+<<<<<<< HEAD
   .projects-page__content {
     margin-top: 28px;
     gap: 32px;
@@ -338,6 +350,11 @@
 
   .projects-grid {
     grid-template-columns: 1fr;
+=======
+  .projects-grid {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     gap: 18px;
   }
 
@@ -362,6 +379,7 @@
 }
 
 /* Staggered Botanical Grid Tile Unfold */
+<<<<<<< HEAD
 .projects-page__intro[data-editorial-reveal='intro'] {
   opacity: 0;
   transform: translateY(12px);
@@ -375,6 +393,8 @@
   transform: translateY(0);
 }
 
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 .projects-grid__tile[data-editorial-reveal='tile'] {
   opacity: 0;
   transform: translateY(16px) scale(0.975);
@@ -395,7 +415,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+<<<<<<< HEAD
   .projects-page__intro[data-editorial-reveal='intro'],
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   .projects-grid__tile[data-editorial-reveal='tile'] {
     opacity: 1;
     transform: none;

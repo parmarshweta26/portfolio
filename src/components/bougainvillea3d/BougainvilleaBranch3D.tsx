@@ -50,6 +50,7 @@ export function BougainvilleaBranch3D({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const startGrowthRef = useRef(startGrowth);
   const instantRef = useRef(instantComplete);
+<<<<<<< HEAD
   const wakeLoopRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -57,13 +58,21 @@ export function BougainvilleaBranch3D({
     if (startGrowth) {
       wakeLoopRef.current?.();
     }
+=======
+
+  useEffect(() => {
+    startGrowthRef.current = startGrowth;
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   }, [startGrowth]);
 
   useEffect(() => {
     instantRef.current = instantComplete;
+<<<<<<< HEAD
     if (instantComplete) {
       wakeLoopRef.current?.();
     }
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   }, [instantComplete]);
 
   useEffect(() => {
@@ -570,7 +579,10 @@ export function BougainvilleaBranch3D({
       if (disposed) return;
       bractTextures = createRealBractTextureSets(petalImg);
       populateClusters(bractTextures);
+<<<<<<< HEAD
       renderer.compile(scene, camera);
+=======
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     };
 
     if (petalImg.complete && petalImg.naturalWidth > 0) {
@@ -635,6 +647,7 @@ export function BougainvilleaBranch3D({
     let totalTime = 0;
     let rafId = 0;
 
+<<<<<<< HEAD
     // Pre-compile WebGL shaders once upfront so reveal frames never stall
     renderer.compile(scene, camera);
 
@@ -655,6 +668,11 @@ export function BougainvilleaBranch3D({
 
       if (prevTs === null) prevTs = ts;
       const dt = Math.min(0.033, Math.max(0.001, (ts - prevTs) / 1000));
+=======
+    const animate = (ts: number) => {
+      if (prevTs === null) prevTs = ts;
+      const dt = Math.min(0.05, (ts - prevTs) / 1000);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
       prevTs = ts;
       totalTime += dt;
 
@@ -710,6 +728,7 @@ export function BougainvilleaBranch3D({
       rafId = requestAnimationFrame(animate);
     };
 
+<<<<<<< HEAD
     wakeLoopRef.current = () => {
       if (!disposed && !rafId) {
         prevTs = null;
@@ -727,6 +746,13 @@ export function BougainvilleaBranch3D({
       disposed = true;
       wakeLoopRef.current = null;
       if (rafId) cancelAnimationFrame(rafId);
+=======
+    rafId = requestAnimationFrame(animate);
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(rafId);
+>>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
       window.removeEventListener('pointermove', handlePointerMove);
       if (ro) ro.disconnect();
       else window.removeEventListener('resize', resize);
