@@ -14,7 +14,6 @@ export const experienceHeader = {
     '6+ years across industrial UX, health-tech, AI apps, e-commerce, and branding — each role a new layer of craft.',
 };
 
-<<<<<<< HEAD
 export interface SkillGroup {
   title: string;
   items: string[];
@@ -82,20 +81,6 @@ export const toolGroups: SkillGroup[] = [
     title: 'Craft',
     items: ['Crocheting', 'String Art', 'Painting', 'Textured Art', 'Pottery'],
   },
-=======
-export const toolGroups: string[][] = [
-  ['Figma', 'Adobe XD', 'Photoshop', 'Illustrator', 'HTML', 'CSS', 'Bootstrap'],
-  [
-    'User Research',
-    'Wireframing',
-    'Prototyping',
-    'Responsive Design',
-    'Visual Design',
-    'Logo Design',
-    'Brand Identity',
-  ],
-  ['Crocheting', 'String Art', 'Painting', 'Textured Art', 'Pottery'],
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 ];
 
 export const experienceEntries: ExperienceEntry[] = [
@@ -105,16 +90,11 @@ export const experienceEntries: ExperienceEntry[] = [
     role: 'Senior Product & UI/UX Designer',
     period: 'Dec 2024 — Present',
     highlights: [
-<<<<<<< HEAD
       'Led ideation and client brainstorming with stakeholders for HMI software enabling manual/auto integrity testing of HEPA filters in cleanrooms. Developed UI/UX for both the core HMI app and web-based admin panel, using design patterns and consistent visual standards across both platforms.',
       'Designed comprehensive user flows, product pipelines, and data-rich dashboards (data visualization of test results and reports) in collaboration with clients, streamlining login, parameter checks, test execution, reporting, and multi-user mesh connectivity.',
       'Designed heatmap-based visualization of test results and report generation for the HMI web app.',
       'Created wireframes, interactive prototypes and high-fidelity mock-ups, and iterated on designs based on stakeholder and user feedback.',
       'Designed an end-to-end golf court booking system for web and mobile apps, covering memberships, payments, an admin panel and a customer panel; used Hotjar heatmaps and user feedback to improve booking flows.',
-=======
-      'Led ideation and client brainstorming for HMI software enabling manual/auto integrity testing of HEPA filters in cleanrooms. Developed UI/UX for both the core HMI app and web-based admin panel.',
-      'Designed comprehensive user flows, product pipelines, and dashboards in collaboration with clients, streamlining login, parameter checks, test execution, reporting, and multi-user mesh connectivity.',
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     ],
   },
   {
@@ -128,19 +108,6 @@ export const experienceEntries: ExperienceEntry[] = [
     ],
   },
   {
-<<<<<<< HEAD
-=======
-    id: 'ethics-infotech',
-    company: 'Ethics Infotech',
-    role: 'Graphic / UI Designer',
-    period: 'May 2023 — Aug 2023',
-    highlights: [
-      'Worked on visually appealing graphics for marketing materials, social media, and company websites.',
-      'Designed e-commerce strategies for an online clothing retailer including optimizing advertisements and promotional communication; increased online sales.',
-    ],
-  },
-  {
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     id: 'friendly-it',
     company: 'Friendly It Solution',
     role: 'UI Designer',

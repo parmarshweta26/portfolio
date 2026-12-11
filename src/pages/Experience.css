@@ -77,19 +77,11 @@
 }
 
 .tools-card {
-<<<<<<< HEAD
   width: 400px;
   flex-shrink: 0;
   background-color: var(--color-ink);
   border-radius: var(--radius-md);
   padding: 24px 28px 28px;
-=======
-  width: 379px;
-  flex-shrink: 0;
-  background-color: var(--color-ink);
-  border-radius: var(--radius-md);
-  padding: 21px 30px 27px;
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   color: #ffffff;
 }
 
@@ -104,7 +96,6 @@
 }
 
 .tools-card__groups {
-<<<<<<< HEAD
   margin-top: 24px;
   display: flex;
   flex-direction: column;
@@ -126,29 +117,18 @@
   letter-spacing: 1.44px;
   text-transform: uppercase;
   color: var(--color-botanical-floral);
-=======
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 }
 
 .tools-card__group {
   display: flex;
   flex-wrap: wrap;
-<<<<<<< HEAD
   gap: 8px;
-=======
-  gap: 10px;
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 }
 
 .tools-card__pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-<<<<<<< HEAD
   max-width: 100%;
   padding: 5px 12px;
   border: 1px solid rgba(255, 255, 255, 0.85);
@@ -161,18 +141,6 @@
   color: #ffffff;
   white-space: normal;
   text-align: left;
-=======
-  padding: 6px 14px;
-  border: 1px solid #ffffff;
-  border-radius: var(--radius-tag);
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: normal;
-  letter-spacing: 0.64px;
-  color: #ffffff;
-  white-space: nowrap;
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 

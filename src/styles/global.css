@@ -12,10 +12,6 @@ html {
 }
 
 html:has(.navbar--hidden) {
-<<<<<<< HEAD
-=======
-  scrollbar-gutter: auto;
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   overflow: hidden;
 }
 

@@ -118,11 +118,7 @@
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-<<<<<<< HEAD
   .home-hero.is-text-entered .home-hero__name-first {
-=======
-  .home-hero.is-text-entered.is-settled .home-hero__name-first {
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
     background-image: linear-gradient(
       115deg,
       #e8567a 0%,
@@ -136,14 +132,10 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-<<<<<<< HEAD
   }
 
   .home-hero.is-text-entered.is-settled .home-hero__name-first {
     animation: heroNameSheen 8.5s cubic-bezier(0.4, 0, 0.2, 1) 0.4s infinite;
-=======
-    animation: heroNameSheen 8.5s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
   }
 }
 

@@ -75,12 +75,9 @@ export interface ProjectItem {
   videoLabel?: string;
 }
 
-<<<<<<< HEAD
 export const projectsIntro =
   'Selected web experiences, product interfaces, and brand systems shaped through curiosity, structure, and an eye for subtle detail.';
 
-=======
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 export const projectsList: ProjectItem[] = [
   {
     id: 'project-01-blendhealth',

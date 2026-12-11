@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-<<<<<<< HEAD
 import { projectsIntro, projectsList } from '../data/projects';
-=======
-import { projectsList } from '../data/projects';
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
 import { useEditorialReveal } from '../hooks/useEditorialReveal';
 import './Projects.css';
 
@@ -69,16 +65,12 @@ export function Projects() {
   return (
     <section ref={pageRef} className="projects-page">
       <div className="container">
-<<<<<<< HEAD
         <div className="projects-page__content">
           <p className="projects-page__intro" data-editorial-reveal="intro">
             {projectsIntro}
           </p>
 
           <div className="projects-grid">
-=======
-        <div className="projects-grid">
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
           {projectsList.map((item, index) => {
             const tileStyle = {
               '--tile-stagger': `${(index % 3) * 75}ms`,
@@ -119,10 +111,7 @@ export function Projects() {
               </div>
             );
           })}
-<<<<<<< HEAD
           </div>
-=======
->>>>>>> e6ed42eda7485d9feb3213a09e160488ce399fc0
         </div>
       </div>
 
